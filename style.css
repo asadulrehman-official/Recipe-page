@@ -1,0 +1,312 @@
+/* Custom properties for colors */
+:root {
+  --white: hsl(0, 0%, 100%);
+  --stone-100: hsl(30, 54%, 90%);
+  --stone-150: hsl(30, 18%, 87%);
+  --stone-600: hsl(30, 10%, 34%);
+  --stone-900: hsl(24, 5%, 18%);
+  --brown-800: hsl(14, 45%, 36%);
+  --rose-800: hsl(332, 51%, 32%);
+  --rose-50: hsl(330, 100%, 98%);
+}
+
+/* Base styles and font imports */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url(assets/fonts/outfit/Outfit-VariableFont_wght.ttf);
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: 'YoungSerif';
+  src: url(assets/fonts/young-serif/YoungSerif-Regular.ttf);
+  font-weight: 400;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  background-color: var(--stone-100);
+  color: var(--stone-600);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 124px 0; /* Margin on upper and bottom side for full screen */
+}
+
+/* --------------------------------------
+   B: Recipe Card (Main Block)
+   -------------------------------------- */
+.recipe-card {
+  background-color: var(--white);
+  width: 736px;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Important for card radius */
+  padding: 0; /* No padding on the card itself */
+}
+
+/* E: Image Wrapper for Padding Management */
+.recipe-card__image-wrapper {
+    padding: 40px 40px 0 40px; /* **Manages the padding around the image** */
+    margin-bottom: 40PX;
+}
+
+/* E: Image Styles */
+.recipe-card__image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px; /* **Image radius is now fully visible inside wrapper** */
+  display: block;
+}
+
+/* E: Content Area */
+.recipe-card__content {
+  padding: 40px 40px 40px 40px; /* **Manages padding for the rest of the text content** */
+  padding-top: 0; /* Remove top padding as it's handled by the image wrapper's bottom margin */
+}
+
+/* --------------------------------------
+   Typography and Sections (Rest of styles)
+   -------------------------------------- */
+.recipe-card__title {
+  font-family: "YoungSerif", serif;
+  font-weight: 400;
+  font-size: 40px;
+  color: var(--stone-900);
+  margin-bottom: 24px;
+}
+
+.recipe-card__description {
+  margin-bottom: 36px;
+}
+
+.ingredients__title,
+.instructions__title,
+.nutrition__title {
+  font-family: "YoungSerif", serif;
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--brown-800);
+  margin-bottom: 24px;
+}
+
+.preparation-time {
+  background-color: var(--rose-50);
+  padding: 28px;
+  border-radius: 12px;
+  margin-top: 36px;
+  margin-bottom: 36px;
+  border-bottom: none;
+}
+
+.preparation-time__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--rose-800);
+  margin-bottom: 16px;
+}
+
+.preparation-time__list {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.preparation-time__list-item {
+  position: relative;
+  margin-bottom: 8px;
+  padding-left: 24px;
+}
+
+.preparation-time__list-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  background-color: var(--rose-800);
+  border-radius: 50%;
+}
+
+.preparation-time__list-item-bold {
+  font-weight: 700;
+  color: var(--stone-900);
+}
+
+.ingredients,
+.instructions,
+.nutrition {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ingredients__list,
+.instructions__list {
+  padding-left: 20px;
+}
+
+.ingredients__list-item,
+.instructions__list-item {
+  margin-bottom: 8px;
+  padding-left: 16px;
+  line-height: 1.5;
+}
+
+.ingredients__list-item::marker {
+  color: var(--brown-800);
+}
+
+.instructions__list-item::marker {
+  color: var(--brown-800);
+  font-weight: 700;
+  font-family: "Outfit", sans-serif;
+}
+
+.instructions__list-item-bold {
+  font-weight: 700;
+  color: var(--stone-900);
+}
+
+.nutrition__description {
+  margin-bottom: 24px;
+}
+
+.nutrition__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition__table-row {
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition__table-row:last-child {
+  border-bottom: none;
+}
+
+.nutrition__table-data {
+  padding: 12px 0;
+  padding-left: 32px;
+}
+
+.nutrition__table-data--bold {
+  color: var(--brown-800);
+  font-weight: 700;
+}
+
+/* --------------------------------------
+   Footer Styles
+   -------------------------------------- */
+footer {
+    width: 100%;
+    margin-top: 24px;
+    text-align: center;
+}
+
+footer p {
+  color: var(--stone-600);
+  font-size: 16px;
+}
+
+footer p a {
+  color: var(--stone-900);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer p a:hover {
+  text-decoration: underline;
+}
+
+/* ======================================
+   Responsive Design (Mobile)
+   ====================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .recipe-card {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  /* Mobile Image Fix */
+  .recipe-card__image-wrapper {
+    padding: 0; /* No padding on mobile */
+  }
+
+  .recipe-card__image {
+    border-radius: 0; /* No radius on mobile */
+  }
+
+  .recipe-card__content {
+    padding: 32px 32px 32px 32px; /* Mobile padding for content */
+    padding-top: 0;
+  }
+  
+  .recipe-card__title {
+    font-size: 36px;
+    margin-bottom: 20px;
+    margin-top: 32px; /* Add space between image and title on mobile */
+  }
+
+  .recipe-card__description {
+    margin-bottom: 28px;
+  }
+
+  .preparation-time {
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  .ingredients {
+    margin-top: 28px;
+  }
+
+  .ingredients,
+  .instructions,
+  .nutrition {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+  }
+
+  .preparation-time__title {
+    font-size: 18px;
+  }
+
+  .ingredients__title,
+  .instructions__title,
+  .nutrition__title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .nutrition__description {
+    margin-bottom: 20px;
+  }
+
+  footer {
+    padding-bottom: 20px;
+  }
+}
